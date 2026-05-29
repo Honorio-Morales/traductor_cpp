@@ -48,10 +48,7 @@ with st.sidebar:
     
     # 1. Lógica inteligente: Buscar en Secrets primero (Entorno de Producción)
     if "GEMINI_API_KEY" in st.secrets and not st.session_state.get('api_key_valid'):
-        # Lógica inteligente: Buscar en Secrets primero (Entorno de Producción)
-    if "GEMINI_API_KEY" in st.secrets and not st.session_state.get('api_key_valid'):
         st.session_state['api_key'] = st.secrets["GEMINI_API_KEY"]
-        st.session_state['api_key_valid'] = True
         st.session_state['api_key_valid'] = True
 
     # 2. Renderizado de la Interfaz
