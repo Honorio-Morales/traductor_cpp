@@ -42,9 +42,21 @@ if 'api_key_valid' not in st.session_state:
     st.session_state['api_key'] = ""
 
 # --- BARRA LATERAL (Sidebar) ---
+# --- BARRA LATERAL (Sidebar) ---
 with st.sidebar:
     st.markdown("<div class='section-title'><i class='material-icons'>settings</i> Entorno MLOps</div>", unsafe_allow_html=True)
-    if not st.session_state['api_key_valid']:
+    
+    # 1. Lógica inteligente: Buscar en Secrets primero (Entorno de Producción)
+    if "GEMINI_API_KEY" in st.secrets and not st.session_state.get('api_key_valid'):
+        # Lógica inteligente: Buscar en Secrets primero (Entorno de Producción)
+    if "GEMINI_API_KEY" in st.secrets and not st.session_state.get('api_key_valid'):
+        st.session_state['api_key'] = st.secrets["GEMINI_API_KEY"]
+        st.session_state['api_key_valid'] = True
+        st.session_state['api_key_valid'] = True
+
+    # 2. Renderizado de la Interfaz
+    if not st.session_state.get('api_key_valid'):
+        # Solo se muestra si no hay Secrets (ej. corriendo en tu PC local sin configurar)
         temp_key = st.text_input("Google AI Studio API Key:", type="password", help="Pega tu API Key y presiona Enter")
         if temp_key:
             st.session_state['api_key'] = temp_key
